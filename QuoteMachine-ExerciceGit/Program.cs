@@ -58,3 +58,4 @@ static void LoadQuotesFromFile(QuoteManager manager)
     }
 }
 
+

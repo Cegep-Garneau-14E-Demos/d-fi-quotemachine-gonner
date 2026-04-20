@@ -9,6 +9,7 @@ namespace QuoteMachine_ExerciceGit
     public class QuoteManager
     {
         private List<Quote> _quotes;
+        private Random _rdm;
 
         public QuoteManager()
         {
@@ -26,7 +27,9 @@ namespace QuoteMachine_ExerciceGit
             //GetRandomQuote_ShouldReturnNonNullQuote
 
             //Avant de créer votre PR, faites un git rebase sur main pour vous assurer que vous avez la dernière version du code.
-            throw new NotImplementedException("À implémenter dans feature/random-quote");
+            int nb = _rdm.Next(_quotes.Count);
+            return _quotes[nb];
+            
         }
 
         public void AddQuote(string text, string author)
