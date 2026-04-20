@@ -4,11 +4,42 @@ Console.WriteLine("Bienvenue dans QuoteMachine!");
 Console.WriteLine("Ce projet est collaboratif et utilise le GitHub Flow.");
 Console.WriteLine("Développez une application console pour gérer et afficher des citations inspirantes.\n");
 Console.WriteLine("Prochaines étapes : implémentez les fonctionnalités dans des branches distinctes.\n");
-Console.WriteLine("\n=== Menu Principal ===");
-Console.WriteLine("Implémentez le menu du programme dans feature/menu");
-Console.ReadKey(true);
+bool menu = true;
 var manager = new QuoteManager();
 string path = "citations.csv";
+
+while (menu)
+{
+    Console.Clear();
+    Console.WriteLine("\n=== Menu Principal ===");
+    Console.WriteLine("PROJET GOONER");
+    Console.WriteLine("========================\n");
+    Console.WriteLine("1 : CTITATION AU HASARD");
+    Console.WriteLine("2 : AJOUTER UNE CITATION");
+    Console.WriteLine("3 : SORTIR\n");
+    Console.Write("VOTRE CHOIX : ");
+    int choix = Convert.ToInt32(Console.ReadLine());
+
+    if (choix == 1)
+        ShowRandomQuote(manager);
+
+    if (choix == 2)
+        AddNewQuote(manager);
+    if (choix == 3)
+        break;
+
+    Console.WriteLine("\nRETOUR AU MENU ?");
+    Console.WriteLine("1 : OUI");
+    Console.WriteLine("2 : NON");
+
+    menu = Convert.ToInt32(Console.ReadLine()) == 1;
+}
+
+
+
+
+
+
 
 static void ShowRandomQuote(QuoteManager manager)
 {
